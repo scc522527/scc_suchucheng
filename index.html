@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI工具导航 - 发现最好用的AI工具</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0d1117;color:#c9d1d9;line-height:1.6}
+a{color:#58a6ff;text-decoration:none}
+a:hover{text-decoration:underline}
+
+.header{background:#161b22;border-bottom:1px solid #30363d;padding:16px 24px;position:sticky;top:0;z-index:100}
+.header-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:700;color:#fff;white-space:nowrap}
+.logo span{color:#58a6ff}
+.search-box{flex:1;min-width:200px;max-width:400px}
+.search-box input{width:100%;padding:8px 14px;border-radius:6px;border:1px solid #30363d;background:#0d1117;color:#c9d1d9;font-size:14px;outline:none}
+.search-box input:focus{border-color:#58a6ff}
+
+.categories{display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px;max-width:1400px;margin:0 auto}
+.cat-btn{padding:6px 14px;border-radius:20px;border:1px solid #30363d;background:transparent;color:#8b949e;cursor:pointer;font-size:13px;transition:.2s}
+.cat-btn:hover,.cat-btn.active{background:#58a6ff;color:#fff;border-color:#58a6ff}
+
+.ad-banner{max-width:1400px;margin:16px auto;padding:0 24px}
+.ad-slot{background:#161b22;border:1px dashed #30363d;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#484f58;font-size:13px}
+.ad-top{height:90px;width:100%}
+.ad-sidebar{width:100%;height:250px;margin-bottom:20px}
+.ad-inline{height:90px;width:100%;margin:24px 0}
+
+.main{max-width:1400px;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 300px;gap:24px}
+.content{min-width:0}
+.sidebar{position:sticky;top:80px;align-self:start}
+
+.section{margin-bottom:32px}
+.section-title{font-size:18px;font-weight:600;color:#fff;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #21262d}
+.section-title span{color:#58a6ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;transition:.2s;cursor:pointer;display:block}
+.card:hover{border-color:#58a6ff;transform:translateY(-2px);text-decoration:none}
+.card-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.card-icon{width:40px;height:40px;border-radius:8px;background:#21262d;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.card-name{font-size:15px;font-weight:600;color:#fff}
+.card-desc{font-size:13px;color:#8b949e;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-tag{display:inline-block;margin-top:8px;padding:2px 8px;border-radius:10px;background:#21262d;color:#58a6ff;font-size:11px}
+
+.footer{text-align:center;padding:40px 24px;color:#484f58;font-size:13px;border-top:1px solid #21262d}
+
+@media(max-width:900px){
+.main{grid-template-columns:1fr}
+.sidebar{display:none}
+}
+@media(max-width:600px){
+.header-inner{flex-direction:column;align-items:stretch}
+.search-box{max-width:100%}
+.grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="header-inner">
+<div class="logo">AI<span>导航</span></div>
+<div class="search-box"><input type="text" id="search" placeholder="搜索AI工具..."></div>
+</div>
+</header>
+
+<div class="categories" id="cats"></div>
+
+<div class="ad-banner"><div class="ad-slot ad-top">广告位 - 728×90 横幅广告</div></div>
+
+<div class="main">
+<div class="content" id="content"></div>
+<aside class="sidebar">
+<div class="ad-slot ad-sidebar">广告位 - 300×250</div>
+<div class="ad-slot ad-sidebar">广告位 - 300×250</div>
+</aside>
+</div>
+
+<footer class="footer">© 2026 AI导航 - 发现最好用的AI工具 | 收录优质AI工具，助力效率提升</footer>
+
+<script>
+const tools=[
+{cat:"AI对话",items:[
+{name:"ChatGPT",desc:"OpenAI开发的强大对话AI，支持文本生成、分析和创作",url:"https://chat.openai.com",icon:"💬"},
+{name:"Claude",desc:"Anthropic开发的AI助手，擅长长文本理解和分析推理",url:"https://claude.ai",icon:"🧠"},
+{name:"Gemini",desc:"Google推出的多模态AI，整合搜索与创作能力",url:"https://gemini.google.com",icon:"✨"},
+{name:"DeepSeek",desc:"深度求索推出的开源大模型，推理能力强",url:"https://chat.deepseek.com",icon:"🔍"},
+{name:"Kimi",desc:"月之暗面推出的长文本AI助手，支持20万字上下文",url:"https://kimi.moonshot.cn",icon:"🌙"},
+{name:"通义千问",desc:"阿里云推出的大语言模型，支持多轮对话和创作",url:"https://tongyi.aliyun.com",icon:"🌐"}
+]},
+{cat:"AI绘画",items:[
+{name:"Midjourney",desc:"顶级AI绘画工具，生成高质量艺术风格图像",url:"https://midjourney.com",icon:"🎨"},
+{name:"DALL-E",desc:"OpenAI图像生成模型，支持文本描述生成图片",url:"https://openai.com/dall-e",icon:"🖼️"},
+{name:"Stable Diffusion",desc:"开源图像生成模型，可本地部署，社区活跃",url:"https://stability.ai",icon:"🎭"},
+{name:"Leonardo.ai",desc:"AI艺术生成平台，适合游戏和创意设计",url:"https://leonardo.ai",icon:"🦁"},
+{name:"文心一格",desc:"百度推出的AI绘画工具，中文提示词友好",url:"https://yige.baidu.com",icon:"🖌️"}
+]},
+{cat:"AI视频",items:[
+{name:"Sora",desc:"OpenAI文生视频模型，可生成高质量短视频",url:"https://openai.com/sora",icon:"🎬"},
+{name:"Runway",desc:"专业AI视频编辑和生成平台，支持多种创作模式",url:"https://runway.ml",icon:"🎥"},
+{name:"Pika",desc:"AI视频生成工具，简单易用，效果出色",url:"https://pika.art",icon:"⚡"},
+{name:"HeyGen",desc:"AI数字人视频生成，适合营销和培训场景",url:"https://heygen.com",icon:"👤"},
+{name:"可灵",desc:"快手推出的AI视频生成工具，运动表现优秀",url:"https://kling.kuaishou.com",icon:"🎞️"}
+]},
+{cat:"AI编程",items:[
+{name:"GitHub Copilot",desc:"AI编程助手，实时代码补全和生成",url:"https://github.com/features/copilot",icon:"🤖"},
+{name:"Cursor",desc:"AI驱动的代码编辑器，支持对话式编程",url:"https://cursor.sh",icon:"⌨️"},
+{name:"Windsurf",desc:"Codeium推出的AI IDE，流畅的编程体验",url:"https://codeium.com/windsurf",icon:"🏄"},
+{name:"v0",desc:"Vercel推出的AI前端生成工具，快速生成UI组件",url:"https://v0.dev",icon:"🎯"},
+{name:"Bolt",desc:"StackBlitz推出的全栈AI开发工具",url:"https://bolt.new",icon:"⚡"}
+]},
+{cat:"AI写作",items:[
+{name:"Jasper",desc:"企业级AI写作平台，支持营销文案和内容创作",url:"https://jasper.ai",icon:"✍️"},
+{name:"Copy.ai",desc:"AI营销文案生成工具，提供多种模板",url:"https://copy.ai",icon:"📝"},
+{name:"Notion AI",desc:"集成在Notion中的AI写作助手，提升笔记效率",url:"https://notion.so",icon:"📓"},
+{name:"秘塔写作猫",desc:"中文AI写作助手，支持改写、续写、纠错",url:"https://xiezuocat.com",icon:"🐱"}
+]},
+{cat:"AI音频",items:[
+{name:"ElevenLabs",desc:"顶级AI语音合成，支持多语言和声音克隆",url:"https://elevenlabs.io",icon:"🎙️"},
+{name:"Suno",desc:"AI音乐生成工具，输入文字即可创作歌曲",url:"https://suno.ai",icon:"🎵"},
+{name:"Murf",desc:"AI配音平台，提供逼真的AI语音",url:"https://murf.ai",icon:"🔊"},
+{name:"剪映配音",desc:"字节跳动旗下AI配音工具，中文效果好",url:"https://www.capcut.cn",icon:"🎤"}
+]},
+{cat:"AI搜索",items:[
+{name:"Perplexity",desc:"AI驱动的搜索引擎，提供带引用的精准回答",url:"https://perplexity.ai",icon:"🔎"},
+{name:"秘塔搜索",desc:"国产AI搜索引擎，无广告，结果结构化",url:"https://metaso.cn",icon:"🔮"},
+{name:"Devv",desc:"面向开发者的AI搜索引擎，精准技术问答",url:"https://devv.ai",icon:"💻"},
+{name:"Phind",desc:"程序员专用AI搜索，整合代码和文档",url:"https://phind.com",icon:"🧩"}
+]},
+{cat:"AI效率",items:[
+{name:"Gamma",desc:"AI演示文稿生成工具，一键生成精美PPT",url:"https://gamma.app",icon:"📊"},
+{name:"Beautiful.ai",desc:"AI驱动的演示设计工具，自动排版美化",url:"https://beautiful.ai",icon:"💎"},
+{name:"Tome",desc:"AI叙事演示工具，适合讲故事型展示",url:"https://tome.app",icon:"📖"},
+{name:"讯飞听见",desc:"AI语音转文字工具，会议记录和字幕生成",url:"https://www.iflyrec.com",icon:"📋"}
+]}
+];
+
+const cats=["全部",...tools.map(t=>t.cat)];
+const catsEl=document.getElementById("cats");
+const contentEl=document.getElementById("content");
+const searchEl=document.getElementById("search");
+
+catsEl.innerHTML=cats.map((c,i)=>`<button class="cat-btn${i===0?' active':''}" data-cat="${c}">${c}</button>`).join("");
+
+function render(filter="全部",query=""){
+  let html="";
+  tools.forEach((section,idx)=>{
+    if(filter!=="全部"&&section.cat!==filter)return;
+    const filtered=section.items.filter(t=>!query||t.name.toLowerCase().includes(query)||t.desc.includes(query));
+    if(!filtered.length)return;
+    if(idx>0&&idx%2===0&&filter==="全部")html+=`<div class="ad-slot ad-inline">广告位 - 内容流横幅广告</div>`;
+    html+=`<div class="section"><h2 class="section-title"><span>#</span> ${section.cat}</h2><div class="grid">`;
+    filtered.forEach(t=>{
+      html+=`<a class="card" href="${t.url}" target="_blank"><div class="card-header"><div class="card-icon">${t.icon}</div><div class="card-name">${t.name}</div></div><p class="card-desc">${t.desc}</p><span class="card-tag">${section.cat}</span></a>`;
+    });
+    html+=`</div></div>`;
+  });
+  contentEl.innerHTML=html||`<p style="text-align:center;padding:40px;color:#484f58">未找到相关工具</p>`;
+}
+
+catsEl.addEventListener("click",e=>{
+  if(!e.target.classList.contains("cat-btn"))return;
+  catsEl.querySelectorAll(".cat-btn").forEach(b=>b.classList.remove("active"));
+  e.target.classList.add("active");
+  render(e.target.dataset.cat,searchEl.value.trim().toLowerCase());
+});
+
+searchEl.addEventListener("input",()=>{
+  const active=catsEl.querySelector(".cat-btn.active");
+  render(active?active.dataset.cat:"全部",searchEl.value.trim().toLowerCase());
+});
+
+render();
+</script>
+</body>
+</html>
